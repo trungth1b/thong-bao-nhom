@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nâng Tầm Ngôi Nhà Chung - Một Kỷ Nguyên Mới</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <style>
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 3px #EE9B00; }
+            50% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(238, 155, 0, 0.5); }
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .article-background {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)), url('https://cdn.hstatic.net/files/200001051773/file/240_f_786680028_w69ixl0ptligsu2kylv92rd6zw4rsdtd.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        h1, h2, h3 {
+             font-family: 'Roboto Condensed', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 2rem auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .timeline {
+            border-left: 3px solid #0A9396;
+        }
+        .timeline-item {
+            position: relative;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -1.7rem;
+            top: 0.25rem;
+            height: 1.5rem;
+            width: 1.5rem;
+            border-radius: 50%;
+            background-color: #EE9B00;
+            border: 4px solid #fff;
+            box-shadow: 0 0 0 3px #EE9B00;
+            animation: pulse 2s infinite;
+        }
+         .timeline-item:nth-child(1) .timeline-dot { animation-delay: 0s; }
+         .timeline-item:nth-child(2) .timeline-dot { animation-delay: 0.5s; }
+         .timeline-item:nth-child(3) .timeline-dot { animation-delay: 1s; }
+    </style>
+</head>
+<body class="bg-gray-200 text-gray-800">
+
+    <div class="max-w-5xl mx-auto my-8 lg:my-12">
+        <article class="article-background shadow-2xl rounded-lg overflow-hidden">
+            <header class="relative">
+                <img src="https://file.hstatic.net/200001051773/file/product_cfa5954335c1466e924da52716c89258.png" alt="[Hình ảnh banner các dụng cụ chính hãng Stanley, Dewalt, Milwaukee]" class="w-full h-64 md:h-80 object-cover object-center bg-gray-100">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-black/40 flex flex-col items-center justify-center text-center p-4">
+                    <h1 class="text-white text-4xl md:text-6xl font-black uppercase tracking-wider" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.8);">Một Kỷ Nguyên Mới Bắt Đầu</h1>
+                    <p class="text-gray-200 text-lg md:text-xl mt-2">Cùng Nhau Nâng Tầm Ngôi Nhà Chung!</p>
+                </div>
+            </header>
+
+            <div class="p-6 md:p-10 lg:p-12 space-y-12">
+                <section class="text-center">
+                    <h2 class="text-3xl font-bold text-[#005F73] mb-4">Gửi Toàn Thể 11,500+ Anh Em!</h2>
+                    <p class="max-w-3xl mx-auto text-lg text-gray-700 leading-relaxed">
+                        Chúng ta không chỉ là một nhóm, mà là một đại gia đình thực thụ, được gắn kết bởi niềm đam mê chung với những công cụ, máy móc và tinh thần kỹ thuật. Con số 11,500+ không chỉ là một cột mốc, đó là minh chứng cho một cộng đồng đầy sức mạnh và nhiệt huyết. Đã đến lúc chúng ta cùng nhau tạo ra một sân chơi xứng tầm!
+                    </p>
+                    <div class="chart-container" style="height: 300px; max-height: 300px;">
+                        <canvas id="communityChart"></canvas>
+                    </div>
+                </section>
+
+                <hr class="border-t-2 border-gray-200">
+
+                <section>
+                    <div class="text-center mb-10">
+                        <h2 class="text-3xl font-bold text-[#005F73]">Tầm Nhìn Mới - Sân Chơi Đẳng Cấp Mới</h2>
+                        <p class="max-w-3xl mx-auto text-lg text-gray-700 mt-2 leading-relaxed">Vượt qua giới hạn của một nơi mua bán, chúng ta sẽ kiến tạo một không gian đẳng cấp, nơi mỗi thành viên đều tìm thấy giá trị cho riêng mình.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="text-center p-6 bg-gray-50 rounded-lg border border-gray-200 hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                             <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=800&auto=format&fit=crop" alt="[Hình ảnh về sự kết nối, giao lưu]" class="w-24 h-24 mx-auto mb-4 rounded-full object-cover border-4 border-white shadow-lg">
+                            <h3 class="text-2xl font-bold text-[#0A9396] mb-2">Trung Tâm Kết Nối</h3>
+                            <p class="text-gray-600">Nơi giao lưu, học hỏi, chia sẻ đam mê và những kinh nghiệm thực chiến quý báu.</p>
+                        </div>
+                        <div class="text-center p-6 bg-gray-50 rounded-lg border border-gray-200 hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                            <img src="https://cdn.hstatic.net/files/200001051773/file/240_f_786680028_w69ixl0ptligsu2kylv92rd6zw4rsdtd.jpg" alt="[Hình ảnh về tri thức, sáng tạo, bản vẽ kỹ thuật]" class="w-24 h-24 mx-auto mb-4 rounded-full object-cover border-4 border-white shadow-lg">
+                            <h3 class="text-2xl font-bold text-[#EE9B00] mb-2">Kho Tàng Tri Thức</h3>
+                            <p class="text-gray-600">Nơi mỗi bài đăng, mỗi bình luận đều là một bài học, một giá trị thực tiễn.</p>
+                        </div>
+                        <div class="text-center p-6 bg-gray-50 rounded-lg border border-gray-200 hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                            <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?q=80&w=800&auto=format&fit=crop" alt="[Hình ảnh về sự chuyên nghiệp, văn minh]" class="w-24 h-24 mx-auto mb-4 rounded-full object-cover border-4 border-white shadow-lg">
+                            <h3 class="text-2xl font-bold text-[#AE2012] mb-2">Cộng Đồng Văn Minh</h3>
+                            <p class="text-gray-600">Xây dựng một sân chơi chuyên nghiệp, uy tín, nơi sự tôn trọng được đặt lên hàng đầu.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <hr class="border-t-2 border-gray-200">
+
+                <section>
+                    <div class="text-center mb-6">
+                        <h2 class="text-3xl font-bold text-[#005F73]">Quy Tắc Mới: Xây Dựng Sân Chơi Chất Lượng</h2>
+                        <p class="max-w-3xl mx-auto text-lg text-gray-700 mt-2 leading-relaxed">Để xây dựng một ngôi nhà vững chắc, chúng ta cần những quy tắc chung. Biểu đồ này không chỉ là số liệu, đó là cam kết của chúng ta về một sự thay đổi toàn diện, giảm thiểu nội dung chưa phù hợp và tối đa hóa giá trị cho anh em.</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="rulesChart"></canvas>
+                    </div>
+                </section>
+
+                <hr class="border-t-2 border-gray-200">
+
+                <section>
+                    <div class="text-center mb-10">
+                        <h2 class="text-3xl font-bold text-[#005F73]">Lộ Trình Hành Động</h2>
+                        <p class="max-w-3xl mx-auto text-lg text-gray-700 mt-2 leading-relaxed">Mọi sự thay đổi lớn đều cần thời gian và kế hoạch rõ ràng. Đây là các bước chúng ta sẽ cùng nhau đi qua.</p>
+                    </div>
+                    <div class="relative max-w-2xl mx-auto pl-10 py-4 timeline">
+                        <div class="timeline-item mb-12">
+                            <div class="timeline-dot" style="background-color: #0A9396; box-shadow: 0 0 0 3px #0A9396;"></div>
+                            <h4 class="text-xl font-bold text-[#0A9396]">Giai Đoạn 1: Khởi Động</h4>
+                            <p class="text-gray-600 font-medium">Chính Thức Thông Báo</p>
+                            <p class="text-gray-700 mt-1">Bộ quy tắc mới được công bố. Anh em bắt đầu tìm hiểu và làm quen.</p>
+                        </div>
+                        <div class="timeline-item mb-12">
+                            <div class="timeline-dot"></div>
+                            <h4 class="text-xl font-bold text-[#EE9B00]">Giai Đoạn 2: Thích Nghi</h4>
+                            <p class="text-gray-600 font-medium">01 Tuần Đệm (06/09 - 12/09/2025)</p>
+                            <p class="text-gray-700 mt-1">Thời gian để mọi người cùng trao đổi, góp ý. Các vi phạm sẽ được nhắc nhở nhẹ nhàng để cùng nhau điều chỉnh.</p>
+                        </div>
+                        <div class="timeline-item">
+                             <div class="timeline-dot" style="background-color: #AE2012; box-shadow: 0 0 0 3px #AE2012;"></div>
+                            <h4 class="text-xl font-bold text-[#AE2012]">Giai Đoạn 3: Vận Hành</h4>
+                            <p class="text-gray-600 font-medium">Sau Ngày 12/09/2025</p>
+                            <p class="text-gray-700 mt-1">Mọi quy tắc sẽ được áp dụng quyết liệt, đảm bảo một sân chơi công bằng, chất lượng và văn minh cho tất cả thành viên.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="bg-gray-800 text-white text-center p-8">
+                <p class="text-2xl font-bold tracking-wider">HÃY CÙNG NHAU LÀM NÊN LỊCH SỬ!</p>
+                <p class="text-gray-300 mt-2">Trân trọng, Quản trị viên.</p>
+            </footer>
+        </article>
+    </div>
+
+    <script>
+        const tooltipTitleCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        const communityCtx = document.getElementById('communityChart').getContext('2d');
+        const communityChart = new Chart(communityCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Anh Em Kỹ Thuật', 'Chuyên Gia', 'Nhà Cung Cấp Uy Tín'],
+                datasets: [{
+                    label: 'Thành Phần Cộng Đồng',
+                    data: [80, 15, 5],
+                    backgroundColor: ['#0A9396', '#94D2BD', '#E9D8A6'],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...tooltipTitleCallback.plugins,
+                    legend: {
+                        position: 'bottom',
+                    },
+                     title: {
+                        display: true,
+                        text: 'Phân Bố Thành Phần Cộng Đồng (Ước Tính)',
+                        padding: { top: 10, bottom: 10 }
+                    }
+                },
+                cutout: '70%'
+            }
+        });
+
+        const rulesCtx = document.getElementById('rulesChart').getContext('2d');
+        const rulesChart = new Chart(rulesCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Bài Viết Ngoài Chủ Đề', 'Thiếu Minh Bạch', 'Giao Tiếp Tiêu Cực', 'Giá Trị Mang Lại'],
+                datasets: [
+                    {
+                        label: 'Hiện Trạng',
+                        data: [75, 60, 40, 30],
+                        backgroundColor: 'rgba(238, 155, 0, 0.6)',
+                        borderColor: '#EE9B00',
+                        borderWidth: 2,
+                        borderRadius: 5,
+                    },
+                    {
+                        label: 'Mục Tiêu Hướng Tới',
+                        data: [5, 95, 10, 90],
+                        backgroundColor: 'rgba(10, 147, 150, 0.6)',
+                        borderColor: '#0A9396',
+                        borderWidth: 2,
+                        borderRadius: 5,
+                    }
+            ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...tooltipTitleCallback.plugins,
+                     legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'So Sánh Chất Lượng Cộng Đồng (%)',
+                        font: { size: 16 }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: {
+                            color: '#e0e0e0'
+                        }
+                    },
+                    x: {
+                         grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
